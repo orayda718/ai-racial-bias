@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>02 · Inside the Machine | Calipers to Code</title>
+  <meta name="description" content="How facial recognition works, step by step, and who decides which racial category a face belongs to.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main id="main" class="frame">
+
+  <header class="section chapter-hero">
+    <span class="num" aria-hidden="true">02</span>
+    <span class="eyebrow"><span class="dot"></span>Chapter 02 · Technology</span>
+    <h1>Inside the Machine</h1>
+    <p class="lede">You don't need to code to understand facial recognition. It does four simple steps, and it runs on data that people chose, labelled and sorted, often using racial boxes that would look familiar to Blumenbach.</p>
+    <div class="chapter-meta"><span>≈ 12 min</span><span>2 labs</span><span>3 quiz questions</span></div>
+  </header>
+
+  <!-- ===== Pipeline ===== -->
+  <section class="section" aria-labelledby="pipeline">
+    <span class="eyebrow"><span class="dot"></span>Lab 02a</span>
+    <h2 id="pipeline">Four steps from face to "match"</h2>
+    <p class="lede">Click through each step. At each one, ask yourself: <em>where could bias get in?</em></p>
+
+    <div class="lab">
+      <div class="lab-head"><span class="eyebrow"><span class="dot"></span>Pipeline</span><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div></div>
+      <div class="lab-body">
+        <div class="steps-nav" role="tablist" aria-label="Facial recognition steps">
+          <button role="tab" id="t1" aria-selected="true" aria-controls="p1"><span>Step 1</span>Detect</button>
+          <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1"><span>Step 2</span>Map</button>
+          <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1"><span>Step 3</span>Encode</button>
+          <button role="tab" id="t4" aria-selected="false" aria-controls="p4" tabindex="-1"><span>Step 4</span>Compare</button>
+        </div>
+
+        <div role="tabpanel" id="p1" aria-labelledby="t1" class="step-stage">
+          <div class="viz"><svg viewBox="0 0 200 200" width="220" aria-hidden="true"><rect x="10" y="10" width="180" height="180" rx="10" fill="#efe7f8"/><circle cx="60" cy="150" r="22" fill="#d6c7ea"/><rect x="120" y="120" width="50" height="50" rx="6" fill="#d6c7ea"/><ellipse cx="100" cy="85" rx="32" ry="40" fill="#b9a3dc"/><path d="M62 40h-6v6M138 40h6v6M62 130h-6v-6M138 130h6v-6" stroke="#7c3aed" stroke-width="3" fill="none"/><rect x="58" y="40" width="84" height="90" fill="none" stroke="#7c3aed" stroke-dasharray="4 4"/></svg></div>
+          <div>
+            <h3>Detect: "Is there a face here?"</h3>
+            <p>First, software scans an image or video frame for anything shaped like a face, and draws a box around it. This sounds trivial, but it is the first place things go wrong. Detectors learn what a face looks like from example photos. If those photos were mostly of light-skinned people in good lighting, darker-skinned faces are more likely to be missed entirely.</p>
+            <div class="key"><strong>Real story</strong><p>As a graduate student at MIT, Joy Buolamwini found that face-tracking software would not detect her face until she put on a plain white mask. She called this the <strong>"coded gaze"</strong>: the priorities and blind spots of the people who build technology, baked into what it can "see" <span class="cite">(Buolamwini, 2023)</span>.</p></div>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="p2" aria-labelledby="t2" class="step-stage" hidden>
+          <div class="viz"><svg viewBox="0 0 200 200" width="220" aria-hidden="true"><ellipse cx="100" cy="100" rx="56" ry="72" fill="#efe7f8" stroke="#140217"/><g fill="#7c3aed"><circle cx="78" cy="88" r="3.5"/><circle cx="122" cy="88" r="3.5"/><circle cx="100" cy="112" r="3.5"/><circle cx="84" cy="136" r="3.5"/><circle cx="116" cy="136" r="3.5"/><circle cx="66" cy="84" r="2.5"/><circle cx="134" cy="84" r="2.5"/><circle cx="100" cy="146" r="2.5"/><circle cx="52" cy="110" r="2.5"/><circle cx="148" cy="110" r="2.5"/><circle cx="100" cy="164" r="2.5"/></g><g stroke="#7c3aed" stroke-width=".8" opacity=".6"><path d="M78 88L122 88L100 112ZM84 136L100 112L116 136ZM52 110L78 88M148 110L122 88M84 136L100 164L116 136"/></g></svg></div>
+          <div>
+            <h3>Map: find the landmarks</h3>
+            <p>Next, the software locates key points, called <strong>landmarks</strong>: the corners of the eyes, the tip of the nose, the edges of the mouth, the line of the jaw. It uses them to rotate and resize the face into a standard front-facing position.</p>
+            <p>This is Bertillon's front-and-profile photograph, rebuilt in software. Every face is forced into one standard pose so it can be compared with the others. Poor lighting, camera settings tuned for lighter skin, and low-quality CCTV footage all make landmarks less accurate.</p>
+            <details class="deeper"><summary>Go deeper: cameras were never neutral</summary><div class="deeper-body">
+              <p>For decades, photo labs calibrated colour film using reference cards of a white woman, nicknamed "Shirley" after the first model. Film chemistry was tuned to render light skin well, and darker skin often came out underexposed. Communication scholar Lorna Roth, writing at Concordia University in Montréal, traces how Kodak improved its film for darker tones partly after complaints from chocolate and furniture makers, who needed to photograph brown products <span class="cite">(Roth, 2009)</span>.</p>
+              <p>Roth's point is that a technology's "default" settings carry assumptions about whose skin is normal. Digital cameras and the photos AI is trained on inherit that history.</p>
+            </div></details>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="p3" aria-labelledby="t3" class="step-stage" hidden>
+          <div class="viz" style="padding:20px"><p class="vector" id="vec" aria-hidden="true">[0.124, -0.831, 0.402, 0.077, -0.519, 0.296, 0.013, -0.244, 0.688, -0.102, 0.351, -0.47, 0.205, 0.932, -0.061, 0.149, …]</p></div>
+          <div>
+            <h3>Encode: turn the face into numbers</h3>
+            <p>A neural network converts the aligned face into a list of a few hundred numbers called an <strong>embedding</strong> or "faceprint." Faces the network thinks are similar get similar lists of numbers.</p>
+            <p>Nobody programs these numbers by hand. The network <em>learns</em> what to pay attention to by studying millions of labelled training photos. So <strong>the training data decides what the network is good at</strong>. If most training faces are of white men, the network gets very good at telling white men apart and worse at everyone else. Chapter 03 shows the evidence.</p>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="p4" aria-labelledby="t4" class="step-stage" hidden>
+          <div class="viz"><svg viewBox="0 0 200 200" width="220" aria-hidden="true"><circle cx="60" cy="100" r="26" fill="#b9a3dc"/><g fill="#efe7f8" stroke="#d6c7ea"><circle cx="150" cy="40" r="16"/><circle cx="160" cy="90" r="16"/><circle cx="150" cy="140" r="16"/><circle cx="120" cy="175" r="12"/></g><path d="M86 100L144 90" stroke="#b4233c" stroke-width="2.5"/><path d="M86 96L136 46M86 106L136 136" stroke="#c9b2f2" stroke-dasharray="3 3"/><text x="96" y="84" font-family="Geist Mono" font-size="11" fill="#b4233c">0.71 ≥ 0.6</text></svg></div>
+          <div>
+            <h3>Compare: is it a "match"?</h3>
+            <p>Finally, the system compares the faceprint against a <strong>gallery</strong>, such as a database of mugshots, driver's licence photos or scraped social-media images. It returns the most similar faces, each with a similarity score.</p>
+            <p>A human (or a setting) chooses a <strong>threshold</strong>: how similar is "similar enough"? Set it low and you get more matches, but more of them are wrong. Police sometimes run blurry CCTV stills and treat the top result as a lead. You will set the threshold yourself in Chapter 04.</p>
+            <div class="key"><strong>Notice</strong><p>The output is never "this is the person." It is "this is the most similar face <em>in our database</em>." If the real person isn't in the database, the system still returns someone.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Who decides race ===== -->
+  <section class="section" aria-labelledby="labels">
+    <span class="eyebrow"><span class="dot"></span>Categories</span>
+    <h2 id="labels">Who decides which box a face goes in?</h2>
+    <div class="split" style="align-items:start">
+      <div class="prose">
+        <p>To test whether an AI system is biased, or to build one that "classifies race," researchers need photos labelled by race. But race is not something you can see in a photograph. It is a <strong>social classification</strong> that changes across countries and centuries <span class="cite">(Graves &amp; Goodman, 2021g, pp. 198–201)</span>.</p>
+        <p>So who does the labelling? Usually a crowd-worker, paid per image, who guesses in a few seconds from appearance alone. A study of 92 face-image databases found that most never explained how race categories were defined or assigned. They were treated as obvious <span class="cite">(Scheuerman et al., 2020)</span>.</p>
+        <p>Sociologist Simone Browne calls this <strong>"digital epidermalization"</strong>: technology imposing a racial identity onto the surface of the body, whether or not the person would describe themselves that way <span class="cite">(Browne, 2015)</span>.</p>
+      </div>
+      <div>
+        <div class="course-link">
+          <span class="icon" aria-hidden="true">RNR</span>
+          <p><b>Course connection · Racism, Not Race, Ch. 10</b>Graves and Goodman show that U.S. census race categories changed almost every decade, from "mulatto" and "octoroon" to "Mexican" (only in 1930) to today's multiple-answer options. They call race "a chameleon that conveniently changes to fit the local political and social power structure" <span class="cite">(2021g, p. 198)</span>. AI datasets take that moving target and <em>freeze</em> it into code.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Label lab ===== -->
+  <section class="section" aria-labelledby="lab2b">
+    <span class="eyebrow"><span class="dot"></span>Lab 02b</span>
+    <h2 id="lab2b">You are the labeller</h2>
+    <p class="lede">Below is a (fictional) person. Your job is to put them in a box using six real classification systems: three historical censuses and three systems used in AI research. There are no right answers. That's the point.</p>
+
+    <div class="lab">
+      <div class="lab-head"><span class="eyebrow"><span class="dot"></span>Labelling task</span>
+        <div class="choices" role="group" aria-label="Choose a person">
+          <button type="button" class="choice btn--small persona-btn" aria-pressed="true" data-p="0">Sofia</button>
+          <button type="button" class="choice btn--small persona-btn" aria-pressed="false" data-p="1">Jordan</button>
+          <button type="button" class="choice btn--small persona-btn" aria-pressed="false" data-p="2">Priya</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="persona" aria-live="polite">
+          <div class="av" aria-hidden="true"></div>
+          <div><h3 id="p-name">Sofia, 21</h3><p id="p-desc"></p></div>
+        </div>
+        <div id="systems"></div>
+        <div class="verdict" id="label-result" aria-live="polite">Pick a box for each system to see the result.</div>
+        <p class="lab-note">Census options are from the U.S. censuses of 1850 and 1930 and the Canadian census of 1901. AI options are the categories used in the Gender Shades audit (Buolamwini &amp; Gebru, 2018), the FairFace dataset (Kärkkäinen &amp; Joo, 2021), and the Racial Faces in the Wild dataset (Wang et al., 2019). People are fictional.</p>
+      </div>
+    </div>
+
+    <details class="deeper">
+      <summary>Go deeper: why AI researchers still use race labels</summary>
+      <div class="deeper-body">
+        <p>There is a real dilemma here. You cannot <em>measure</em> racial bias without some way of grouping people, which is why Buolamwini and Gebru (2018) used skin tone (the Fitzpatrick scale) instead of race. Skin tone is something a camera actually records, while race is a social category. Even so, the Fitzpatrick scale was designed in 1975 to predict sunburn, and it originally described only white skin. Darker types were added later.</p>
+        <p>Graves and Goodman make a parallel argument about the census: we keep collecting race data because racism is real and its effects must be tracked, even though race is not biological <span class="cite">(2021g, pp. 198–199)</span>. The problem is not counting. The problem is when a system starts treating its categories as natural facts about bodies, and then acts on them.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===== Black box ===== -->
+  <section class="section" aria-labelledby="blackbox">
+    <span class="eyebrow"><span class="dot"></span>Analysis</span>
+    <h2 id="blackbox">The black box problem</h2>
+    <div class="split" style="align-items:start">
+      <div class="prose">
+        <p>Most facial-recognition systems are <strong>proprietary</strong>. Companies do not publish their training data or their code, so outsiders cannot check how they work. Police departments have bought these systems without public debate, and defendants have often not been told that a face match led to their arrest <span class="cite">(Garvie et al., 2016)</span>.</p>
+        <p>Sociologist Ruha Benjamin calls this the <strong>"New Jim Code"</strong>: new technologies that reproduce old inequalities while <em>appearing</em> objective and even progressive. Because "the computer said so," discrimination becomes harder to see and harder to challenge <span class="cite">(Benjamin, 2019)</span>.</p>
+      </div>
+      <div>
+        <div class="course-link">
+          <span class="icon" aria-hidden="true">RNR</span>
+          <p><b>Course connection · Racism, Not Race, Ch. 9</b>Graves and Goodman raise the same issue with DNA ancestry tests: their genetic markers and algorithms are proprietary, so they cannot all be checked through scientific peer review, and different companies give the same person different results <span class="cite">(2021f, pp. 184–186)</span>. Face analysis and ancestry testing share a problem: secret algorithms that hand back racial categories with an air of scientific authority.</p>
+        </div>
+        <div class="course-link">
+          <span class="icon" aria-hidden="true">RNR</span>
+          <p><b>Course connection · Racism, Not Race, Ch. 3</b>Implicit biases are "unconscious attitudes, beliefs, and stereotypes" that shape decisions <span class="cite">(Graves &amp; Goodman, 2021c, p. 69)</span>. An algorithm trained on human decisions, such as who gets arrested and photographed, can absorb those biases and repeat them at scale.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Quiz ===== -->
+  <section class="section" aria-labelledby="quiz2">
+    <span class="eyebrow"><span class="dot"></span>Check-in</span>
+    <h2 id="quiz2">Quick check</h2>
+    <form class="quiz">
+      <fieldset>
+        <legend>What does a facial-recognition system return when the real person is <em>not</em> in its database?</legend>
+        <div class="choices">
+          <button type="button" class="choice">"No match," every time</button>
+          <button type="button" class="choice" data-correct>The most similar faces it does have, with scores</button>
+        </div>
+        <p class="feedback" aria-live="polite" data-explain="The system ranks whoever is most similar. Whether that becomes a 'match' depends on the threshold a person sets."></p>
+      </fieldset>
+      <fieldset>
+        <legend>Where does a neural network learn which facial features matter?</legend>
+        <div class="choices">
+          <button type="button" class="choice">From rules written by engineers</button>
+          <button type="button" class="choice" data-correct>From its training data</button>
+          <button type="button" class="choice">From the camera</button>
+        </div>
+        <p class="feedback" aria-live="polite" data-explain="The network learns from millions of example photos, so whoever is over- or under-represented in that data shapes how well it works for different groups."></p>
+      </fieldset>
+      <fieldset>
+        <legend>Browne's term "digital epidermalization" describes…</legend>
+        <div class="choices">
+          <button type="button" class="choice" data-correct>Technology imposing a racial identity onto the body's surface</button>
+          <button type="button" class="choice">A skin-care app</button>
+          <button type="button" class="choice">Making darker skin easier to photograph</button>
+        </div>
+        <p class="feedback" aria-live="polite" data-explain="Browne (2015) builds on Frantz Fanon's idea of 'epidermalization' to describe how biometric technologies read race onto bodies."></p>
+      </fieldset>
+      <p class="quiz-score" aria-live="polite">Score: 0 / 3</p>
+    </form>
+  </section>
+
+  <nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/main.js?v=3"></script>
+<script src="assets/js/machine.js?v=3"></script>
+</body>
+</html>

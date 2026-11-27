@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calipers to Code: How AI Inherits the Science of Race</title>
+  <meta name="description" content="An interactive anthropology project on how facial-recognition AI reproduces racial bias, and how it connects to anthropometry and scientific racism.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main id="main" class="frame">
+
+  <!-- ===== Product parody hero ===== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-wrap">
+      <div style="padding-bottom: clamp(48px, 7vw, 96px);">
+        <span class="eyebrow"><span class="dot"></span>AI Vision Platform</span>
+        <h1 id="hero-title">Recognize anyone. <em class="serif-i">Instantly.</em></h1>
+        <p class="lede">FaceMatch&trade; compares any face against billions of images in under a second, with
+          <strong>99.8% accuracy</strong><button class="stat-asterisk" id="asterisk" aria-expanded="false" aria-controls="fine-pop" title="Read the fine print">*</button></p>
+        <div class="footnote-pop" id="fine-pop" hidden>
+          <strong>*The fine print:</strong> Measured mostly on lighter-skinned men. When researchers audited real commercial systems,
+          error rates for darker-skinned women reached <strong>34.7%</strong>, compared with <strong>0.8%</strong> at most for lighter-skinned men
+          <span class="cite">(Buolamwini &amp; Gebru, 2018)</span>.
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--dark" href="#fineprint">Book a demo →</a>
+          <button class="btn" id="read-fine">Read the fine print</button>
+        </div>
+      </div>
+
+      <div class="scanner" role="img" aria-label="Illustration: an abstract line-drawn face inside a scanning frame. Dots mark the eyes, nose, mouth and jaw, the way facial recognition software maps a face. A status label reads 'Match 99.8%'.">
+        <svg viewBox="0 0 400 500" aria-hidden="true">
+          <defs>
+            <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9b2f2" stop-opacity=".55"/><stop offset="1" stop-color="#7c3aed" stop-opacity=".15"/></linearGradient>
+          </defs>
+          <!-- frame corners -->
+          <g stroke="#7c3aed" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M80 90v-30h30M290 60h30v30M320 400v30h-30M110 430H80v-30"/>
+          </g>
+          <!-- head -->
+          <ellipse cx="200" cy="235" rx="102" ry="132" fill="url(#fg)" stroke="#140217" stroke-width="1.4"/>
+          <path d="M168 358q-2 50-18 90M232 358q2 50 18 90" fill="none" stroke="#140217" stroke-width="1.2"/>
+          <!-- features -->
+          <path d="M146 205q22-14 44 0M210 205q22-14 44 0" fill="none" stroke="#140217" stroke-width="1.4"/>
+          <path d="M200 215v52q-12 8 0 12" fill="none" stroke="#140217" stroke-width="1.2"/>
+          <path d="M168 312q32 18 64 0" fill="none" stroke="#140217" stroke-width="1.4"/>
+          <!-- mesh -->
+          <g stroke="#7c3aed" stroke-width=".7" opacity=".55" fill="none">
+            <path d="M146 205L168 312L200 279L232 312L254 205L200 215Z"/>
+            <path d="M120 250L146 205L200 150L254 205L280 250L232 312L200 352L168 312Z"/>
+            <path d="M200 150L200 215M120 250L168 312M280 250L232 312"/>
+          </g>
+          <!-- landmarks -->
+          <g fill="#7c3aed">
+            <circle cx="146" cy="205" r="4"/><circle cx="168" cy="200" r="3"/><circle cx="190" cy="205" r="4"/>
+            <circle cx="210" cy="205" r="4"/><circle cx="232" cy="200" r="3"/><circle cx="254" cy="205" r="4"/>
+            <circle cx="200" cy="215" r="3"/><circle cx="200" cy="267" r="3"/><circle cx="200" cy="279" r="4"/>
+            <circle cx="168" cy="312" r="4"/><circle cx="200" cy="320" r="3"/><circle cx="232" cy="312" r="4"/>
+            <circle cx="120" cy="250" r="3"/><circle cx="280" cy="250" r="3"/><circle cx="200" cy="150" r="3"/>
+            <circle cx="200" cy="352" r="3"/><circle cx="140" cy="300" r="3"/><circle cx="260" cy="300" r="3"/>
+          </g>
+        </svg>
+        <div class="scanline" aria-hidden="true"></div>
+        <div class="hud" aria-hidden="true"><span>ID · 00417-B</span><span class="match" id="hud-match">Match 99.8%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="glitch-band" aria-hidden="true">
+    <div class="marquee">
+      <span>Not a product</span><span>A history</span><span>Calipers become cameras</span><span>Skull collections become datasets</span><span>Categories become code</span><span>Not a product</span><span>A history</span><span>Calipers become cameras</span><span>Skull collections become datasets</span><span>Categories become code</span>
+    </div>
+  </div>
+
+  <!-- ===== The real introduction ===== -->
+  <section class="section" id="fineprint" aria-labelledby="intro-title">
+    <span class="eyebrow"><span class="dot"></span>00 · Introduction</span>
+    <h2 id="intro-title" class="glitch">FaceMatch isn't real. <br>The problem is.</h2>
+    <div class="split" style="align-items:start; margin-top: 20px;">
+      <div class="prose">
+        <p class="lede">The polished sales pitch above is invented, but it is built from real claims made by real companies. Facial recognition is now used to unlock phones, board planes, find shoplifters and identify protesters. It is sold as neutral, objective and nearly perfect.</p>
+        <p>This site argues something different. Facial recognition is the newest chapter in a very old project: <strong>measuring human bodies, sorting them into racial categories, and attaching suspicion or worth to those categories.</strong> In the 1800s the tools were calipers, skull collections and police photographs. Today they are cameras, training datasets and algorithms. The tools changed. A lot of the logic did not.</p>
+      </div>
+      <div>
+        <div class="key">
+          <strong>The argument in one sentence</strong>
+          <p>Facial-recognition AI does not "see" race neutrally. It inherits the categories, archives and assumptions of nineteenth-century race science, and it produces the same kinds of harm: Black and Indigenous people, and other people of colour, are misidentified, over-policed and over-surveilled.</p>
+        </div>
+        <div class="course-link">
+          <span class="icon" aria-hidden="true">RNR</span>
+          <p><b>Course connection</b>Graves and Goodman argue that race is not biologically real, yet it is a social construction with very real consequences for bodies and lives <span class="cite">(Graves &amp; Goodman, 2021a, pp. 16–18)</span>. This site asks: what happens when that social construction is written into software?</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Key ideas ===== -->
+  <section class="section" aria-labelledby="terms-title">
+    <span class="eyebrow"><span class="dot"></span>Four words to know</span>
+    <h2 id="terms-title">Before we begin</h2>
+    <div class="grid grid-2" style="margin-top: 28px;">
+      <article class="card card--dots reveal">
+        <span class="tag">Anthropometry</span>
+        <h3>Measuring people</h3>
+        <p>The measurement of the human body: skull size, nose width, limb length. In the 1800s it was used to "prove" racial hierarchies and to catalogue criminals.</p>
+      </article>
+      <article class="card card--dots reveal">
+        <span class="tag">Scientific racism</span>
+        <h3>Prejudice in a lab coat</h3>
+        <p>Using the language and tools of science to present racial hierarchy as natural fact. Many of its methods were later discredited, but its categories lasted.</p>
+      </article>
+      <article class="card card--dots reveal">
+        <span class="tag">Facial recognition</span>
+        <h3>Faces as data</h3>
+        <p>Software that detects a face in an image, turns it into a string of numbers, and compares those numbers against a database to find a "match."</p>
+      </article>
+      <article class="card card--dots reveal">
+        <span class="tag">Algorithmic bias</span>
+        <h3>Unequal by design</h3>
+        <p>When an automated system makes errors that fall unequally on different groups, often because of who was (and was not) included in its data, and who built it.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Roadmap ===== -->
+  <section class="section" aria-labelledby="map-title">
+    <span class="eyebrow"><span class="dot"></span>Roadmap</span>
+    <h2 id="map-title">Six chapters, from calipers to code</h2>
+    <p class="lede">Each chapter has a short reading, an interactive <em>lab</em>, optional <em>Go deeper</em> panels for more detail, and a quick check-in quiz. Go in order: each chapter builds on the one before.</p>
+    <nav class="roadmap" aria-label="Chapters">
+      <a class="card card--white reveal" href="history.html"><span class="n">01</span><h3>Measuring the Body</h3><p>Skulls, calipers, mugshots and composite portraits: how race science learned to read faces.</p><span class="time">Lab · Calipers vs. code</span></a>
+      <a class="card card--white reveal" href="machine.html"><span class="n">02</span><h3>Inside the Machine</h3><p>How facial recognition actually works, and who decides which "race" box a face goes in.</p><span class="time">Lab · Label the dataset</span></a>
+      <a class="card card--white reveal" href="evidence.html"><span class="n">03</span><h3>The Evidence</h3><p>The audits that showed the problem: Gender Shades, NIST, and the data behind the errors.</p><span class="time">Lab · Train a model</span></a>
+      <a class="card card--white reveal" href="harms.html"><span class="n">04</span><h3>When the Match Is Wrong</h3><p>Wrongful arrests, and why "just a lead" becomes a jail cell.</p><span class="time">Lab · You set the threshold</span></a>
+      <a class="card card--white reveal" href="canada.html"><span class="n">05</span><h3>Closer to Home</h3><p>Clearview AI, the RCMP, shopping malls and Canadian Tire: facial recognition in Canada.</p><span class="time">Lab · Interactive map</span></a>
+      <a class="card card--white reveal" href="futures.html"><span class="n">06</span><h3>Refusal &amp; Futures</h3><p>Bans, audits and artists: how people are pushing back, plus the conclusion.</p><span class="time">Lab · Myth vs. fact</span></a>
+    </nav>
+  </section>
+
+  <!-- ===== How to use ===== -->
+  <section class="section section--tight" aria-labelledby="use-title">
+    <h2 id="use-title" class="sr-only">How to use this site</h2>
+    <div class="grid grid-3">
+      <div><p class="mono muted" style="text-transform:uppercase">Labs</p><p>Interactive activities. Everything runs in your browser. Nothing is recorded, and no real faces are used anywhere.</p></div>
+      <div><p class="mono muted" style="text-transform:uppercase">Go deeper</p><p>Expandable panels with the scholarly detail. Skip them for the overview, or open them for the full argument.</p></div>
+      <div><p class="mono muted" style="text-transform:uppercase">Course links</p><p>Dashed boxes connect each idea back to <em>Racism, Not Race</em> (Graves &amp; Goodman, 2021a) and other course readings.</p></div>
+    </div>
+  </section>
+
+  <section class="section section--center" aria-labelledby="start-title">
+    <p class="bigquote" id="start-title">Race is not biological. Racism is real, and it is built into institutions. Next question: how does it get built into machines?</p>
+    <p class="muted" style="font-size:14px;margin-top:14px">The first two sentences paraphrase the central argument of Graves &amp; Goodman (2021a).</p>
+    <div class="btn-row"><a class="btn btn--dark" href="history.html">Begin chapter 01 →</a><a class="btn" href="media.html">Browse videos &amp; articles</a></div>
+  </section>
+
+  <nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/main.js?v=3"></script>
+<script>
+  // Fine-print reveal for the parody hero
+  (function () {
+    const ast = document.getElementById('asterisk');
+    const pop = document.getElementById('fine-pop');
+    const hud = document.getElementById('hud-match');
+    function show() {
+      pop.hidden = false;
+      ast.setAttribute('aria-expanded', 'true');
+      hud.textContent = 'Error rate up to 34.7%';
+      hud.classList.add('fail');
+    }
+    ast.addEventListener('click', () => { pop.hidden ? show() : (pop.hidden = true, ast.setAttribute('aria-expanded', 'false')); });
+    document.getElementById('read-fine').addEventListener('click', () => { show(); pop.scrollIntoView({ block: 'center' }); });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>04 · When the Match Is Wrong | Calipers to Code</title>
+  <meta name="description" content="Wrongful arrests caused by facial recognition, and how a similarity score becomes a jail cell.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main id="main" class="frame">
+
+  <header class="section chapter-hero">
+    <span class="num" aria-hidden="true">04</span>
+    <span class="eyebrow"><span class="dot"></span>Chapter 04 · Harms</span>
+    <h1>When the Match Is Wrong</h1>
+    <p class="lede">Police say a face match is "only an investigative lead." This chapter shows how that lead turns into an arrest, and why it keeps happening to Black people.</p>
+    <div class="chapter-meta"><span>≈ 12 min</span><span>1 lab</span><span>3 quiz questions</span></div>
+  </header>
+
+  <!-- ===== Threshold lab ===== -->
+  <section class="section" aria-labelledby="lab4">
+    <span class="eyebrow"><span class="dot"></span>Lab 04</span>
+    <h2 id="lab4">You set the threshold</h2>
+    <p class="lede">You are a police analyst. A store's security camera caught a blurry image of a man stealing watches. You run it through your face-recognition system against a mugshot database. Set how similar a face must be before the system flags it as a "possible match."</p>
+
+    <div class="lab">
+      <div class="lab-head"><span class="eyebrow"><span class="dot"></span>Investigative lead tool</span><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div></div>
+      <div class="lab-body">
+        <div class="probe">
+          <div class="blur" role="img" aria-label="A blurry, pixelated security-camera still. No face is clearly visible."></div>
+          <div><strong>Probe image:</strong> security-camera still, low resolution, poor lighting, face partly turned.<br><span class="mono muted">Gallery: 8 people in the mugshot database</span></div>
+        </div>
+
+        <div style="margin-top:22px">
+          <label class="range-label" for="thr"><span>Match threshold</span><output id="thr-out">0.90</output></label>
+          <input class="range" type="range" id="thr" min="0.50" max="0.95" step="0.01" value="0.90">
+          <div class="range-label" aria-hidden="true"><span>Lower: more "matches"</span><span>Stricter</span></div>
+        </div>
+
+        <div class="lineup" id="lineup"></div>
+        <div class="verdict" id="thr-verdict" aria-live="polite"></div>
+
+        <div id="decision" hidden style="margin-top:20px">
+          <p><strong>Your top match is <span id="top-name"></span>.</strong> What do you do?</p>
+          <div class="btn-row" style="margin-top:8px">
+            <button type="button" class="btn btn--small" id="d-arrest">Get a warrant and arrest</button>
+            <button type="button" class="btn btn--small" id="d-investigate">Look for independent evidence first</button>
+          </div>
+          <div class="verdict" id="d-out" aria-live="polite" hidden></div>
+        </div>
+
+        <p class="lab-note">Simulation. Faces are abstract. Scores are invented, but they follow the pattern NIST documented: for many algorithms, similarity scores for darker-skinned faces bunch closer together, so innocent darker-skinned people cross a low threshold first <span class="cite">(Grother et al., 2019)</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Case files ===== -->
+  <section class="section" aria-labelledby="cases">
+    <span class="eyebrow"><span class="dot"></span>Case files</span>
+    <h2 id="cases">These people were real</h2>
+    <p class="lede">Each of these people was arrested after a facial-recognition match. Each was innocent. Each is Black. Nearly every publicly known wrongful arrest linked to facial recognition in the United States has involved a Black person <span class="cite">(Hill, 2023)</span>.</p>
+
+    <article class="case reveal">
+      <div class="when">Jan 2020<br>Detroit, MI</div>
+      <div>
+        <h3>Robert Williams</h3>
+        <p>Arrested on his front lawn in front of his wife and two young daughters, for a 2018 watch theft at a Detroit store. The only link was a face-recognition search of a blurry surveillance still that returned his old driver's licence photo. He was held for about 30 hours. When detectives finally showed him the still, he held it up next to his face. Reporter Kashmir Hill describes a detective conceding that the computer must have got it wrong <span class="cite">(Hill, 2020)</span>.</p>
+        <p class="muted" style="font-size:16px">In 2024, Detroit settled his lawsuit and agreed to new rules: police can no longer arrest someone based only on a face-recognition result.</p>
+      </div>
+    </article>
+    <article class="case reveal">
+      <div class="when">2019<br>New Jersey</div>
+      <div>
+        <h3>Nijeer Parks</h3>
+        <p>Accused of shoplifting and trying to hit an officer with a car in a town he says he had never visited, after a face-recognition match to a fake ID left at the scene. He spent about ten days in jail and nearly a year fighting the charges before they were dropped.</p>
+      </div>
+    </article>
+    <article class="case reveal">
+      <div class="when">Nov 2022<br>Georgia → Louisiana</div>
+      <div>
+        <h3>Randal Reid</h3>
+        <p>Pulled over in Georgia and jailed for nearly a week on a warrant from Louisiana, for using stolen credit cards in a state he says he had never been to. The warrant was based on a face-recognition match.</p>
+      </div>
+    </article>
+    <article class="case reveal">
+      <div class="when">Feb 2023<br>Detroit, MI</div>
+      <div>
+        <h3>Porcha Woodruff</h3>
+        <p>Eight months pregnant, she was arrested at home while getting her children ready for school and charged with robbery and carjacking. The woman in the evidence was not visibly pregnant. She was held for about 11 hours, and the charges were later dismissed <span class="cite">(Hill, 2023)</span>.</p>
+      </div>
+    </article>
+
+    <div class="key reveal"><strong>Pattern</strong><p>In each case the face match was supposed to be "just a lead." But a lead from a computer feels objective. Investigators skipped steps, eyewitnesses were shown photo line-ups built around the computer's pick, and the burden fell on the accused to prove the machine wrong. Researchers call this <strong>automation bias</strong>: people trust machine outputs over their own judgment.</p></div>
+  </section>
+
+  <!-- ===== Analysis ===== -->
+  <section class="section" aria-labelledby="analysis4">
+    <span class="eyebrow"><span class="dot"></span>Analysis</span>
+    <h2 id="analysis4">Surveillance of Blackness is older than computers</h2>
+    <div class="split" style="align-items:start">
+      <div class="prose">
+        <p>It would be easy to see these cases as technical accidents. Simone Browne's <em>Dark Matters</em> argues the opposite: surveillance in North America was built around watching Black people. In eighteenth-century New York, "lantern laws" required enslaved Black and Indigenous people to carry a lit candle after dark if they were not with a white person. The law made Black bodies visible and trackable by any white observer <span class="cite">(Browne, 2015)</span>.</p>
+        <p>Browne's point is that <strong>new technologies are layered on top of old practices</strong>. Facial recognition enters a policing system that already stops, searches and photographs Black people at higher rates. More mugshots mean more Black faces in the gallery. A less accurate algorithm then searches that gallery. Each bias multiplies the next.</p>
+      </div>
+      <div>
+        <div class="course-link">
+          <span class="icon" aria-hidden="true">RNR</span>
+          <p><b>Course connection · Racism, Not Race, Ch. 8</b>Graves and Goodman explain "driving while Black" as institutional racism: disparities produced by systems, not just by individual bigots <span class="cite">(2021e, pp. 158–167)</span>. Wrongful face-match arrests fit the same definition. No single officer needs to be racist for the system to produce racist outcomes.</p>
+        </div>
+        <div class="course-link">
+          <span class="icon" aria-hidden="true">RNR</span>
+          <p><b>Course connection · Racism, Not Race, Ch. 7</b>The authors take apart the myth that races differ in criminal behaviour <span class="cite">(2021d, pp. 152–157)</span>. When an algorithm is trained on arrest records, it doesn't learn who commits crime. It learns <em>who gets arrested</em>, and so it repeats the myth as data.</p>
+        </div>
+        <details class="deeper">
+          <summary>Go deeper: it's not only police</summary>
+          <div class="deeper-body">
+            <p>In 2019, tenants of Atlantic Plaza Towers, a mostly Black apartment complex in Brooklyn, organized against their landlord's plan to replace key fobs with facial recognition. They argued it would let the landlord track residents and their guests, and that the technology was least accurate on faces like theirs. The landlord dropped the plan.</p>
+            <p>Retail stores, landlords, schools and stadiums now use face recognition too. The same pattern of being watched more and misidentified more can follow people into everyday spaces, often with no warrant, no notice and no appeal.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Quiz ===== -->
+  <section class="section" aria-labelledby="quiz4">
+    <span class="eyebrow"><span class="dot"></span>Check-in</span>
+    <h2 id="quiz4">Quick check</h2>
+    <form class="quiz">
+      <fieldset>
+        <legend>What happens when an analyst lowers the match threshold?</legend>
+        <div class="choices">
+          <button type="button" class="choice">The system becomes more accurate</button>
+          <button type="button" class="choice" data-correct>More people are flagged, including more innocent people</button>
+        </div>
+        <p class="feedback" aria-live="polite" data-explain="A lower bar means more 'matches', and for groups the algorithm handles worse, more false ones."></p>
+      </fieldset>
+      <fieldset>
+        <legend>What is "automation bias"?</legend>
+        <div class="choices">
+          <button type="button" class="choice" data-correct>Over-trusting a computer's output</button>
+          <button type="button" class="choice">A bug in the code</button>
+          <button type="button" class="choice">Bias against robots</button>
+        </div>
+        <p class="feedback" aria-live="polite" data-explain="In the Williams, Parks, Reid and Woodruff cases, a computer's 'lead' was treated as stronger evidence than it was."></p>
+      </fieldset>
+      <fieldset>
+        <legend>According to Browne (2015), what were eighteenth-century "lantern laws"?</legend>
+        <div class="choices">
+          <button type="button" class="choice">Street-lighting rules</button>
+          <button type="button" class="choice" data-correct>Laws making Black and Indigenous people carry lights after dark</button>
+        </div>
+        <p class="feedback" aria-live="polite" data-explain="Browne uses lantern laws to show that technologies of visibility have long been used to police Black people."></p>
+      </fieldset>
+      <p class="quiz-score" aria-live="polite">Score: 0 / 3</p>
+    </form>
+  </section>
+
+  <nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/main.js?v=3"></script>
+<script src="assets/js/harms.js?v=3"></script>
+</body>
+</html>

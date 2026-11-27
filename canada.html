@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>05 · Closer to Home: Canada | Calipers to Code</title>
+  <meta name="description" content="Facial recognition in Canada: Clearview AI, the RCMP, Toronto Police, shopping malls and Canadian Tire, plus what it means for Indigenous and Black communities.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main id="main" class="frame">
+
+  <header class="section chapter-hero">
+    <span class="num" aria-hidden="true">05</span>
+    <span class="eyebrow"><span class="dot"></span>Chapter 05 · Canada</span>
+    <h1>Closer to Home</h1>
+    <p class="lede">It's tempting to see this as an American problem. It isn't. Canadian police forces, malls and retailers have all used facial recognition, often in secret, and Canada's own privacy watchdogs have found much of it illegal.</p>
+    <div class="chapter-meta"><span>≈ 10 min</span><span>1 lab</span><span>3 quiz questions</span></div>
+  </header>
+
+  <!-- ===== Map ===== -->
+  <section class="section" aria-labelledby="lab5">
+    <span class="eyebrow"><span class="dot"></span>Lab 05</span>
+    <h2 id="lab5">Facial recognition across Canada</h2>
+    <p class="lede">Click a place on the map, or pick a case from the list. Filter by who was doing the watching.</p>
+
+    <div class="filter-row" role="group" aria-label="Filter cases">
+      <button type="button" class="choice btn--small flt" aria-pressed="true" data-f="all">All</button>
+      <button type="button" class="choice btn--small flt" aria-pressed="false" data-f="Police">Police</button>
+      <button type="button" class="choice btn--small flt" aria-pressed="false" data-f="Private company">Private companies</button>
+      <button type="button" class="choice btn--small flt" aria-pressed="false" data-f="Retail">Malls &amp; stores</button>
+      <button type="button" class="choice btn--small flt" aria-pressed="false" data-f="Border">Borders</button>
+    </div>
+
+    <div class="map-layout">
+      <div id="map" role="region" aria-label="Map of Canada showing facial-recognition cases. The same cases are listed next to the map."></div>
+      <ul class="site-list" id="site-list" aria-label="Cases"></ul>
+    </div>
+    <article class="card card--white site-detail" id="site-detail" aria-live="polite">
+      <span class="tag">Select a case</span>
+      <p>Details will appear here.</p>
+    </article>
+  </section>
+
+  <!-- ===== Analysis ===== -->
+  <section class="section" aria-labelledby="canada-analysis">
+    <span class="eyebrow"><span class="dot"></span>Analysis</span>
+    <h2 id="canada-analysis">Who is most exposed in Canada?</h2>
+    <div class="split" style="align-items:start">
+      <div class="prose">
+        <p>Chapter 03 showed that NIST found the highest false-match rates on U.S. mugshots for <strong>American Indian</strong> faces, with elevated rates for African American and Asian faces <span class="cite">(Grother et al., 2019)</span>. Now consider who fills Canadian police and prison databases.</p>
+        <p>Indigenous people make up about 5% of Canada's adult population but more than <strong>30%</strong> of people in federal prisons <span class="cite">(Office of the Correctional Investigator, 2020)</span>. Black Canadians are also heavily over-represented. Galleries built from arrests and convictions will hold a disproportionate number of Indigenous and Black faces. Search them with algorithms that misidentify those faces more often, and the risk of wrongful matches piles up on the same communities that colonial policing already targeted.</p>
+        <p>Canada has no specific law governing police use of facial recognition. The federal Privacy Commissioner has repeatedly called for one <span class="cite">(OPC, 2021b)</span>. Until then, the rules are mostly whatever each police service decides.</p>
+      </div>
+      <div>
+        <div class="key"><strong>Canadian twist</strong><p>In Canada, the strongest pushback has come from <em>privacy</em> law, not anti-discrimination law. Privacy is an important tool, but it treats the harm as individual ("my data was taken") rather than collective and racialized ("my community is watched more and misidentified more"). Anthropology helps name the second harm.</p></div>
+        <div class="course-link">
+          <span class="icon" aria-hidden="true">RNR</span>
+          <p><b>Course connection · Racism, Not Race, Ch. 10</b>Graves and Goodman note that racial classifications differ between countries because they follow each country's own history and power structure <span class="cite">(2021g, p. 200)</span>. Canada's 1901 census sorted people by "colour" (try it in Lab 02b). Imported AI systems bring <em>American</em> racial categories into Canadian contexts, flattening Indigenous, Black Canadian and immigrant identities into someone else's boxes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Quiz ===== -->
+  <section class="section" aria-labelledby="quiz5">
+    <span class="eyebrow"><span class="dot"></span>Check-in</span>
+    <h2 id="quiz5">Quick check</h2>
+    <form class="quiz">
+      <fieldset>
+        <legend>What did Canada's privacy commissioners conclude about Clearview AI in 2021?</legend>
+        <div class="choices">
+          <button type="button" class="choice">It was legal because the photos were public</button>
+          <button type="button" class="choice" data-correct>Its scraping of Canadians' faces was illegal mass surveillance</button>
+        </div>
+        <p class="feedback" aria-live="polite" data-explain="The joint investigation rejected the idea that 'public' photos are free to take, and called Clearview's practices mass surveillance."></p>
+      </fieldset>
+      <fieldset>
+        <legend>Which Canadian police service did the Privacy Commissioner find broke the federal Privacy Act by using Clearview?</legend>
+        <div class="choices">
+          <button type="button" class="choice" data-correct>The RCMP</button>
+          <button type="button" class="choice">The Ontario Provincial Police</button>
+        </div>
+        <p class="feedback" aria-live="polite" data-explain="The OPC's June 2021 special report to Parliament found the RCMP's use of Clearview contravened the Privacy Act."></p>
+      </fieldset>
+      <fieldset>
+        <legend>Why are Indigenous people in Canada especially exposed to face-recognition errors?</legend>
+        <div class="choices">
+          <button type="button" class="choice">Their faces are biologically harder to read</button>
+          <button type="button" class="choice" data-correct>They are over-represented in police databases, and algorithms err more on their faces</button>
+        </div>
+        <p class="feedback" aria-live="polite" data-explain="Over-incarceration fills the galleries, and algorithmic error compounds it. Both causes are social, not biological."></p>
+      </fieldset>
+      <p class="quiz-score" aria-live="polite">Score: 0 / 3</p>
+    </form>
+  </section>
+
+  <nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/main.js?v=3"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="assets/js/canada.js?v=3"></script>
+</body>
+</html>

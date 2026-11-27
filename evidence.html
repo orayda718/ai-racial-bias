@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>03 · The Evidence | Calipers to Code</title>
+  <meta name="description" content="The audits that exposed racial and gender bias in facial-analysis AI: Gender Shades, NIST, and the training data behind the gaps.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main id="main" class="frame">
+
+  <header class="section chapter-hero">
+    <span class="num" aria-hidden="true">03</span>
+    <span class="eyebrow"><span class="dot"></span>Chapter 03 · Evidence</span>
+    <h1>The Evidence</h1>
+    <p class="lede">For years, companies advertised near-perfect accuracy. Then independent researchers started breaking the results down by skin tone and gender, and the averages fell apart.</p>
+    <div class="chapter-meta"><span>≈ 10 min</span><span>2 labs</span><span>3 quiz questions</span></div>
+  </header>
+
+  <section class="section section--tight" aria-label="Key numbers">
+    <div class="stat-row">
+      <div class="stat reveal"><div class="big bad">34.7%</div><p>Highest error rate for darker-skinned women in a 2018 audit of commercial gender-classification AI, compared with at most 0.8% for lighter-skinned men <span class="cite">(Buolamwini &amp; Gebru, 2018)</span>.</p></div>
+      <div class="stat reveal"><div class="big">10–100×</div><p>How many more false matches many algorithms produced for West African, East African and East Asian faces than for Eastern European faces in U.S. government testing <span class="cite">(Grother et al., 2019)</span>.</p></div>
+      <div class="stat reveal"><div class="big">117M</div><p>American adults whose faces were already in police face-recognition networks by 2016, mostly through driver's licence photos <span class="cite">(Garvie et al., 2016)</span>.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== Gender Shades ===== -->
+  <section class="section" aria-labelledby="gs">
+    <span class="eyebrow"><span class="dot"></span>Lab 03a · Gender Shades</span>
+    <h2 id="gs">Averages hide who gets it wrong</h2>
+    <div class="split" style="align-items:start">
+      <div class="prose">
+        <p>In 2018, Joy Buolamwini and Timnit Gebru tested gender-classification products from three major companies: Microsoft, IBM and the Chinese company Face++. They first noticed that common benchmark datasets were overwhelmingly made up of lighter-skinned faces. So they built their own balanced test set of 1,270 parliamentarians from three African and three European countries, and labelled each face by skin type.</p>
+        <p>Overall, every product looked good. But broken down by <strong>skin type and gender together</strong>, the results changed dramatically. Choose a company to see its results.</p>
+      </div>
+      <div class="key"><strong>Be precise</strong><p>Gender Shades tested <em>gender classification</em> (guessing "male" or "female" from a face), not identifying individuals. That's a narrower task, which makes the gaps even more telling: if a system struggles to read darker-skinned women's faces for a simple task, what happens with harder ones? NIST's tests of identification (below) answer that question.</p></div>
+    </div>
+
+    <div class="lab">
+      <div class="lab-head"><span class="eyebrow"><span class="dot"></span>Error rate by group</span>
+        <div class="choices" role="group" aria-label="Choose a company">
+          <button type="button" class="choice btn--small co" aria-pressed="false" data-co="microsoft">Microsoft</button>
+          <button type="button" class="choice btn--small co" aria-pressed="false" data-co="facepp">Face++</button>
+          <button type="button" class="choice btn--small co" aria-pressed="true" data-co="ibm">IBM</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="bars" id="gs-bars" aria-live="polite"></div>
+        <p class="lab-note">Error rate = share of faces given the wrong gender label. Data: Buolamwini &amp; Gebru (2018), Table 4, Pilot Parliaments Benchmark. "Darker" and "lighter" group Fitzpatrick skin types IV–VI and I–III.</p>
+      </div>
+    </div>
+
+    <div class="course-link reveal">
+      <span class="icon" aria-hidden="true">RNR</span>
+      <p><b>Course connection · Intersectionality</b>The worst results were not for "women" or for "darker-skinned people" but for people who were <em>both</em>. That is intersectionality in data form. Graves and Goodman close their book by asking how antiracism fits with struggles against other forms of oppression <span class="cite">(2021h, p. 235)</span>. Gender Shades shows why the two cannot be separated: a single-axis audit would have missed the worst failure.</p>
+    </div>
+
+    <details class="deeper">
+      <summary>Go deeper: what happened after the audit</summary>
+      <div class="deeper-body">
+        <p>Buolamwini and Inioluwa Deborah Raji followed up a year later. All three named companies had released updated systems that narrowed their gaps. But two companies that had <em>not</em> been named, Amazon and Kairos, still showed large gaps. Amazon's error rate for darker-skinned women was about 31% <span class="cite">(Raji &amp; Buolamwini, 2019)</span>.</p>
+        <p>Two lessons follow. First, <strong>public pressure works</strong>: companies fixed what they were embarrassed about. Second, <strong>the bias was not inevitable</strong>. It came from choices about data and testing that could have been made differently from the start.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===== NIST ===== -->
+  <section class="section" aria-labelledby="nist">
+    <span class="eyebrow"><span class="dot"></span>Government testing</span>
+    <h2 id="nist">NIST: 189 algorithms, same pattern</h2>
+    <div class="split" style="align-items:start">
+      <div class="prose">
+        <p>In 2019, the U.S. National Institute of Standards and Technology (NIST) tested 189 face-recognition algorithms from 99 developers on millions of government photos. This time the task was <em>identification</em>: matching faces to the right person <span class="cite">(Grother et al., 2019)</span>.</p>
+        <ul>
+          <li>For many algorithms, <strong>false matches were 10 to 100 times more common</strong> for West African, East African and East Asian faces than for Eastern European faces.</li>
+          <li>On U.S. mugshot photos, false matches were highest for <strong>American Indian</strong> people, and elevated for <strong>African American and Asian</strong> people.</li>
+          <li>Women, older adults and children also had higher false-match rates.</li>
+          <li>Some algorithms developed in East Asia did <em>not</em> show higher error for East Asian faces. That strongly suggests <strong>training data, not faces themselves</strong>, drives the gap.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="key"><strong>Why false matches matter most</strong><p>A false <em>non</em>-match means the system fails to recognize you: annoying when unlocking a phone. A false <em>match</em> means the system says you are someone you are not. In policing, that is how innocent people end up in handcuffs (Chapter 04).</p></div>
+        <div class="course-link">
+          <span class="icon" aria-hidden="true">RNR</span>
+          <p><b>Course connection · Racism, Not Race, Ch. 8</b>Graves and Goodman document how Black Americans are stopped, searched and incarcerated at far higher rates than white Americans <span class="cite">(2021e, pp. 160–167)</span>. Mugshot databases are built from those arrests. So the groups the algorithms misidentify most are also the groups <em>most over-represented in the galleries police search</em>. The two biases multiply.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Simulator ===== -->
+  <section class="section" aria-labelledby="sim">
+    <span class="eyebrow"><span class="dot"></span>Lab 03b</span>
+    <h2 id="sim">Train your own (toy) model</h2>
+    <p class="lede">You are building a training dataset of 100,000 faces. Use the sliders to choose who is in it, then watch the error rates change. Start with the preset based on a popular 2000s–2010s benchmark.</p>
+
+    <div class="lab">
+      <div class="lab-head"><span class="eyebrow"><span class="dot"></span>Dataset builder</span>
+        <div class="choices" role="group" aria-label="Presets">
+          <button type="button" class="choice btn--small preset" data-preset="lfw">"Pale male" preset</button>
+          <button type="button" class="choice btn--small preset" data-preset="balanced">Balanced</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="split" style="align-items:start">
+          <div id="sliders"></div>
+          <div>
+            <p class="mono muted" style="text-transform:uppercase;margin-bottom:12px">Simulated error rate</p>
+            <div class="bars" id="sim-bars" aria-live="polite"></div>
+            <div class="verdict" id="sim-verdict" aria-live="polite"></div>
+          </div>
+        </div>
+        <p class="lab-note"><strong>This is a simplified teaching model, not real data.</strong> In it, each group's error rate falls as that group's share of the training data grows, following the general pattern researchers have documented. The "pale male" preset roughly mirrors the Labeled Faces in the Wild benchmark, which was estimated to be about 77% male and 83% white (cited in Buolamwini &amp; Gebru, 2018).</p>
+      </div>
+    </div>
+
+    <details class="deeper">
+      <summary>Go deeper: can't we just add more diverse faces?</summary>
+      <div class="deeper-body">
+        <p>Balancing training data does reduce error gaps, as the simulator shows. But <em>how</em> companies collect diverse faces has caused new harms. In 2019, news reports revealed that contractors working for Google had approached homeless Black people in Atlanta, offering $5 gift cards for face scans to improve a phone's face unlock, reportedly without clearly explaining what the scans were for. The same year, IBM released a "Diversity in Faces" dataset built from about a million Flickr photos, gathered without asking the people pictured.</p>
+        <p>Benjamin (2019) warns that inclusion is not automatically justice: being <em>made visible</em> to a system that will be used to police you is not the same as being treated fairly by it. That brings us back to Morton (Chapter 01): <strong>a more accurate tool is not a more just one</strong> if the purpose is still surveillance of the same communities.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section section--center" aria-label="Summary">
+    <p class="bigquote">The gaps are not a glitch. They are a record of whose faces counted as "normal" when the systems were built.</p>
+  </section>
+
+  <!-- ===== Quiz ===== -->
+  <section class="section" aria-labelledby="quiz3">
+    <span class="eyebrow"><span class="dot"></span>Check-in</span>
+    <h2 id="quiz3">Quick check</h2>
+    <form class="quiz">
+      <fieldset>
+        <legend>In Gender Shades, which group had the <em>highest</em> error rates?</legend>
+        <div class="choices">
+          <button type="button" class="choice">Darker-skinned men</button>
+          <button type="button" class="choice" data-correct>Darker-skinned women</button>
+          <button type="button" class="choice">Lighter-skinned women</button>
+        </div>
+        <p class="feedback" aria-live="polite" data-explain="Darker-skinned women had error rates up to 34.7%: an intersectional failure that a single-axis test would have missed."></p>
+      </fieldset>
+      <fieldset>
+        <legend>What does it suggest that some algorithms built in East Asia did not show higher errors for East Asian faces?</legend>
+        <div class="choices">
+          <button type="button" class="choice">Some faces are biologically harder to recognize</button>
+          <button type="button" class="choice" data-correct>Training data, not biology, drives the gaps</button>
+        </div>
+        <p class="feedback" aria-live="polite" data-explain="If the gap flips depending on where the algorithm was trained, the cause is the data, which echoes Graves and Goodman's point that 'racial' differences are produced socially, not biologically."></p>
+      </fieldset>
+      <fieldset>
+        <legend>For policing, which error is most dangerous?</legend>
+        <div class="choices">
+          <button type="button" class="choice" data-correct>A false match</button>
+          <button type="button" class="choice">A false non-match</button>
+        </div>
+        <p class="feedback" aria-live="polite" data-explain="A false match points police at an innocent person. NIST found false matches were far more common for several non-white groups."></p>
+      </fieldset>
+      <p class="quiz-score" aria-live="polite">Score: 0 / 3</p>
+    </form>
+  </section>
+
+  <nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/main.js?v=3"></script>
+<script src="assets/js/evidence.js?v=3"></script>
+</body>
+</html>

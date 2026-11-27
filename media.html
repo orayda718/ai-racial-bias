@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watch, Listen &amp; Read | Calipers to Code</title>
+  <meta name="description" content="An annotated library of videos, documentaries, articles, reports and books on facial recognition and racial bias.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main id="main" class="frame">
+  <header class="section chapter-hero">
+    <span class="num" aria-hidden="true">+</span>
+    <span class="eyebrow"><span class="dot"></span>Library</span>
+    <h1>Watch, Listen &amp; Read</h1>
+    <p class="lede">An annotated collection of the videos, documentaries, journalism and books that shaped this project. Each one has a short note on why it matters and which chapter it connects to.</p>
+  </header>
+
+  <section class="section" aria-labelledby="lib">
+    <h2 id="lib" class="sr-only">Library</h2>
+    <div class="filter-row" role="group" aria-label="Filter by type" id="media-filters"></div>
+    <p class="muted" id="media-count" aria-live="polite" style="font-size:15px"></p>
+    <div class="media-grid" id="media-grid"></div>
+    <p class="lab-note" style="margin-top:28px">Videos load only when you press play, using YouTube's privacy-enhanced mode with captions switched on.</p>
+  </section>
+
+  <nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/main.js?v=3"></script>
+<script src="assets/js/media-data.js?v=3"></script>
+<script>
+  (function () {
+    const items = window.MEDIA || [];
+    const grid = document.getElementById('media-grid');
+    const filters = document.getElementById('media-filters');
+    const count = document.getElementById('media-count');
+    const types = ['All', ...new Set(items.map(i => i.type))];
+    const ICON = { Video: '▶', Documentary: '▶', Article: '¶', Report: '§', Book: '❦', Podcast: '◉' };
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    filters.innerHTML = types.map((t, i) => `<button type="button" class="choice btn--small" aria-pressed="${i === 0}" data-t="${t}">${t}</button>`).join('');
+
+    function card(m, idx) {
+      const thumb = m.youtube
+        ? `<div class="thumb"><img src="https://i.ytimg.com/vi/${m.youtube}/hqdefault.jpg" alt="" loading="lazy">
+             <button class="play" data-yt="${m.youtube}" aria-label="Play video: ${esc(m.title)}"><span aria-hidden="true">▶</span></button></div>`
+        : `<div class="thumb"><span class="type-ico" aria-hidden="true">${ICON[m.type] || '•'}</span></div>`;
+      const link = m.youtube
+        ? `<a href="https://www.youtube.com/watch?v=${m.youtube}" target="_blank" rel="noopener">Watch on YouTube ↗</a>`
+        : (m.url ? `<a href="${m.url}" target="_blank" rel="noopener">Open ${m.type.toLowerCase()} ↗</a>` : '');
+      return `<article class="media-card reveal in">
+        ${thumb}
+        <div class="body">
+          <div class="meta"><span>${m.type}</span><span>${m.year}</span></div>
+          <h3>${esc(m.title)}</h3>
+          <p class="muted" style="font-size:14px">${esc(m.creator)}</p>
+          <p>${esc(m.note)}</p>
+          <p class="connects">↳ ${esc(m.connects)}</p>
+          <div class="links">${link}</div>
+        </div>
+      </article>`;
+    }
+
+    function render(t) {
+      const list = items.filter(i => t === 'All' || i.type === t);
+      grid.innerHTML = list.map(card).join('');
+      count.textContent = `${list.length} item${list.length === 1 ? '' : 's'}`;
+      grid.querySelectorAll('.play').forEach(b => b.addEventListener('click', () => {
+        const id = b.dataset.yt;
+        const wrap = b.parentElement;
+        wrap.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&cc_load_policy=1&rel=0" title="${esc(b.getAttribute('aria-label').replace('Play video: ', ''))}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+        wrap.querySelector('iframe').focus();
+      }));
+    }
+
+    filters.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      filters.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      render(b.dataset.t);
+    });
+    render('All');
+  })();
+</script>
+</body>
+</html>
