@@ -343,12 +343,13 @@ details.deeper .deeper-body p { color: var(--ink-2); font-size: 17px; }
 .marquee span::before { content: "✕"; color: #f0a3b1; margin-right: 48px; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .glitch { position: relative; }
-.glitch.on { animation: glitch .9s steps(2) 1; }
+.glitch.on { animation: glitch 3.5s steps(2) infinite; }
+/* Glitch for the first ~0.9s of each 3.5s cycle, then hold still */
 @keyframes glitch {
   0% { text-shadow: 2px 0 var(--alert), -2px 0 var(--violet); transform: translateX(0); }
-  25% { text-shadow: -3px 0 var(--alert), 3px 0 var(--violet); transform: translateX(2px) skewX(-4deg); }
-  50% { text-shadow: 3px 0 var(--alert), -3px 0 var(--violet); transform: translateX(-2px); }
-  100% { text-shadow: none; transform: none; }
+  7% { text-shadow: -3px 0 var(--alert), 3px 0 var(--violet); transform: translateX(2px) skewX(-4deg); }
+  14% { text-shadow: 3px 0 var(--alert), -3px 0 var(--violet); transform: translateX(-2px); }
+  26%, 100% { text-shadow: none; transform: none; }
 }
 
 /* roadmap */
