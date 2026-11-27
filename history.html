@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Orayda Shagifa">
   <title>01 · Measuring the Body | Calipers to Code</title>
   <meta name="description" content="How nineteenth-century race science, anthropometry and police photography taught institutions to read faces.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -82,7 +83,7 @@
   <section class="section" aria-labelledby="lab1">
     <span class="eyebrow"><span class="dot"></span>Lab 01</span>
     <h2 id="lab1">Calipers vs. code</h2>
-    <p class="lede">Drag the slider to move from an 1880s Bertillon card to a 2020s face-recognition template. Look at what stays the same.</p>
+    <p class="lede">Drag the divider to compare an 1880s Bertillon card (left) with a 2020s face-recognition template (right). Look at what stays the same.</p>
 
     <div class="lab">
       <div class="lab-head"><span class="eyebrow"><span class="dot"></span>Compare</span><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div></div>
@@ -155,8 +156,8 @@
           <span class="lbl l" aria-hidden="true">1880s · Bertillon</span>
           <span class="lbl r" aria-hidden="true">2020s · Algorithm</span>
         </div>
-        <label class="range-label" for="compare-range" style="margin-top:16px"><span>← Calipers</span><span>Code →</span></label>
-        <input class="range" type="range" id="compare-range" min="0" max="100" value="50" aria-label="Slide between the 1880s Bertillon card and the 2020s face template">
+        <label class="range-label" for="compare-range" style="margin-top:16px"><span>← Show more 2020s</span><span>Show more 1880s →</span></label>
+        <input class="range" type="range" id="compare-range" min="0" max="100" value="50" aria-label="Divider position: higher values show more of the 1880s Bertillon card, lower values show more of the 2020s face template">
 
         <div class="grid grid-3" style="margin-top:24px">
           <div class="card"><span class="tag">Same move #1</span><p><strong>Measure.</strong> Both reduce a living face to a short list of numbers: eleven measurements then, about 512 numbers now.</p></div>
@@ -258,7 +259,7 @@
 </main>
 
 <div id="site-footer"></div>
-<script src="assets/js/main.js?v=3"></script>
+<script src="assets/js/main.js?v=6"></script>
 <script>
   (function () {
     const range = document.getElementById('compare-range');

@@ -80,7 +80,7 @@ function buildFooter() {
       <div>
         <h2>Calipers to Code</h2>
         <p>How facial recognition inherits the logic of nineteenth-century race science, and what anthropology can do about it.</p>
-        <p>An Enhanced Contribution for ANTHRO 2278A: Anthropology of Race, Ethnicity, and Identity, Western University, Fall/Winter 2026.</p>
+        <p>Created by <strong style="color:#fff">Orayda Shagifa</strong> as an Enhanced Contribution for ANTHRO 2278A: Anthropology of Race, Ethnicity, and Identity, Western University, Fall/Winter 2026.</p>
       </div>
       <div>
         <p class="h">Chapters</p>
@@ -96,7 +96,7 @@ function buildFooter() {
         </ul>
       </div>
     </div>
-    <div class="base"><span>No real faces are used on this site.</span><span>Content written for educational purposes · ${new Date().getFullYear()}</span></div>
+    <div class="base"><span>© ${new Date().getFullYear()} Orayda Shagifa · No real faces are used on this site.</span><span>Made for educational purposes</span></div>
   </footer>`;
 }
 
@@ -104,7 +104,13 @@ function buildFooter() {
 function buildPager() {
   const slot = document.getElementById('pager');
   if (!slot) return;
-  const order = [{ href: 'index.html', title: 'Introduction', n: '00' }, ...CHAPTERS, { href: 'media.html', title: 'Watch, Listen & Read', n: '+' }];
+  const order = [
+    { href: 'index.html', title: 'Introduction', n: '00' },
+    ...CHAPTERS,
+    { href: 'media.html', title: 'Watch, Listen & Read', n: 'Library' },
+    { href: 'reflection.html', title: 'Reflection & Process', n: 'Reflection' },
+    { href: 'references.html', title: 'References', n: 'Sources' },
+  ];
   const i = order.findIndex(c => c.href === here);
   if (i === -1) return;
   const prev = order[i - 1], next = order[i + 1];
