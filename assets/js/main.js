@@ -193,8 +193,29 @@ function glitches() {
   els.forEach(e => io.observe(e));
 }
 
+/* External links open in a new tab, and say so to screen-reader users.
+   Watches for links added later (media cards, map credits). */
+function externalLinks(root = document) {
+  root.querySelectorAll('a[href^="http"]').forEach(a => {
+    if (a.dataset.ext) return;
+    let url;
+    try { url = new URL(a.href); } catch (e) { return; }
+    if (url.origin === location.origin) return;
+    a.dataset.ext = '1';
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    const note = document.createElement('span');
+    note.className = 'sr-only';
+    note.textContent = ' (opens in a new tab)';
+    a.appendChild(note);
+  });
+}
+new MutationObserver(muts => muts.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 && externalLinks(n.parentNode || n))))
+  .observe(document.documentElement, { childList: true, subtree: true });
+
 buildHeader();
 buildFooter();
+externalLinks();
 buildPager();
 progress();
 reveal();
